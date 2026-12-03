@@ -29,7 +29,7 @@ except ImportError:  # Python 3.10
 from pathlib import Path
 from typing import Any
 
-SERVER_INFO = {"name": "shipready-mcp", "version": "0.1.0"}
+SERVER_INFO = {"name": "shipready-mcp", "version": "0.2.0"}
 # Handshake-era revisions this server implements (2025-03-26 omitted: it requires JSON-RPC batches).
 SUPPORTED_PROTOCOL_VERSIONS = ("2025-11-25", "2025-06-18", "2024-11-05")
 RULES_BASE = "https://shipmate.agency/rules/"
