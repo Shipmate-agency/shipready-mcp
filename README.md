@@ -26,6 +26,16 @@
 | `SR-SEC-003` | Medium | `.env` file present and not in `.gitignore` | [Fix guide](https://shipmate.agency/rules/env-file-not-gitignored/) |
 | `SR-PAY-001` | Medium | Stripe webhook handler missing `constructEvent` | [Fix guide](https://shipmate.agency/rules/stripe-webhook-no-signature-check/) |
 
+## Launch legal prep
+
+**Automated launch prep and code hygiene only. Not legal advice and no guarantee of compliance.**
+
+Ask your own agent to call `launch_legal_audit` with `{"path": ".", "app_name": "Example"}`. Only `path` is required. The local report lists detected SDKs and source paths, policy documents, schema fields, consent and account/billing signals, license declarations, asset folders, marketing claims and ShipReady security findings. It supplies one-PR fix instructions, manual legal items and human verification steps. Confirm production usage, vendor terms, retention and permissions before publishing disclosures. A route or policy document and a link to it are reported separately. Consent, deletion and billing markers identify code to inspect. Confirm that optional tags are gated, deletion enforces ownership and the cancellation path works.
+
+The launch audit uses the built-in security rules on the same local files as its inventory. It skips symlinks, generated directories, oversized files and non-UTF-8 or binary content. See `skipped_files` for omissions. It reads up to 512,000 bytes per source file or 8,000,000 per supported manifest. An audit stops at 12,000 directory entries, 32 MiB of input, or more than 1,000 findings. Choose a smaller directory if a limit is reached. Python 3.10 without the optional `tomli` parser lists TOML files in `partial_manifests` for manual review.
+
+Without MCP, paste [LAUNCH_LEGAL_SKILL.md](./LAUNCH_LEGAL_SKILL.md) into Cursor, Claude Code or Codex. Both paths use your own agent and send no repository code to Shipmate. For offline model inference, choose a locally hosted model. The [web checker](https://shipmate.agency/tools/launch-legal-check) accepts a public origin and returns a passive homepage scorecard.
+
 ## Quick Install
 
 ShipReady MCP is on PyPI as [`shipready-mcp`](https://pypi.org/project/shipready-mcp/). With [uv](https://docs.astral.sh/uv/), use `"command": "uvx", "args": ["shipready-mcp"]` in the configs below and skip the clone. Without uv, run it from a clone. Needs Python 3.10+.
